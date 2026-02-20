@@ -10,6 +10,9 @@ COPY package.json package-lock.json* .npmrc* ./
 RUN npm ci 2>/dev/null || npm install
 
 COPY . .
+# Set for production so og:image etc. use absolute URLs (e.g. WhatsApp previews)
+ARG VITE_SITE_ORIGIN
+ENV VITE_SITE_ORIGIN=${VITE_SITE_ORIGIN}
 RUN npm run build
 
 # -----------------------------------------------------------------------------

@@ -3,6 +3,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        VITE_SITE_ORIGIN: ${VITE_SITE_ORIGIN}
     image: thepetloft-comingsoon:latest
     container_name: thepetloft-comingsoon
     ports:
