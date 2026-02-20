@@ -1,0 +1,33 @@
+#!/bin/bash
+
+# Config
+APP="thepetloft-comingsoon"
+GIT_DIR="/srv/repos/${APP}.git"
+TARGET="/srv/apps/${APP}"
+BRANCH="main"
+
+while read -r oldrev newrev ref
+do
+    if [[ "$ref" = "refs/heads/${BRANCH}" ]]; then
+        echo "=== Deploying $APP to $TARGET ==="
+
+        # Create target directory if it doesn't exist
+        if [[ ! -d "$TARGET" ]]; then
+            echo "Creating target directory: $TARGET"
+            mkdir -p "$TARGET"
+        fi
+
+        # Checkout the latest code into target dir
+        git --work-tree="$TARGET" --git-dir="$GIT_DIR" checkout -f "$BRANCH" || { echo "Checkout failed"; exit 1; }
+
+        cd "$TARGET" || exit 1
+
+        # Rebuild and run containers (image is built from Dockerfile in repo)
+        echo "=== Running docker compose up -d --build ==="
+        docker compose up -d --build || { echo "Docker compose failed"; exit 1; }
+
+        echo "=== Deployment complete ==="
+    else
+        echo "Branch $ref not deployed (only '$BRANCH' branch auto-deploys)"
+    fi
+done

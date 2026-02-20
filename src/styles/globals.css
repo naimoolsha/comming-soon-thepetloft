@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Brand color system — The Pet Loft
+   See notes.md for full palette and usage.
+   --------------------------------------------------------------------------- */
+@theme {
+  /* Primary (Teal brand family) */
+  --color-deep-teal: #236f6b;
+  --color-brand-teal: #38a99f;
+  --color-soft-teal: #8dd5d1;
+  --color-teal-mist: #e8f7f6;
+
+  /* Accents (warmth & energy) */
+  --color-sunny-amber: #f4a13a;
+  --color-amber-cream: #fde8c8;
+  --color-playful-coral: #f2705a;
+  --color-coral-blush: #fce0da;
+
+  /* Neutrals */
+  --color-forest-black: #1a2e2d;
+  --color-moss-grey: #3d5554;
+  --color-sage-mist: #8aa9a8;
+  --color-ice-white: #f0f8f7;
+
+  /* Semantic aliases (use these in components) */
+  --color-primary: #38a99f;
+  --color-accent: #f4a13a;
+
+  /* Typography */
+  --font-magazine: "Oswald", sans-serif;
+  --font-heavy: "Montserrat", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer utilities {
+  .duotone-overlay {
+    background: linear-gradient(
+      to right,
+      rgba(35, 111, 107, 0.95),
+      rgba(35, 111, 107, 0.4)
+    );
+  }
+  .text-outline {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+  }
+  .title-break {
+    line-height: 0.85;
+  }
+}
