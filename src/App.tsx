@@ -3,8 +3,8 @@ import backgroundImage from "@/assets/background.png";
 function App() {
 
   const facebookLink = "https://www.facebook.com/thepetloftuk";
-  const instagramLink = "https://www.instagram.com/thepetloftuk";
-  const tiktokLink = "https://www.tiktok.com/@thepetloftuk";
+  const instagramLink = "https://www.instagram.com/thepetloft_uk";
+  const tiktokLink = "http://www.tiktok.com/@thepetloft_uk";
 
   return (
     <div className="relative min-h-screen bg-deep-teal text-white font-heavy overflow-x-hidden selection:bg-primary selection:text-forest-black">
@@ -60,7 +60,7 @@ function App() {
 
         <aside className="w-full lg:w-1/3 bg-ice-white flex flex-col justify-between p-8 lg:p-16 text-forest-black">
           <div className="flex flex-col gap-12 lg:mt-24">
-          {/*   <section>
+            {/*   <section>
               <h3 className="font-magazine text-4xl uppercase leading-none mb-6">
                 Stay Updated
               </h3>
