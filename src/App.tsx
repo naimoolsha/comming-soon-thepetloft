@@ -96,6 +96,8 @@ function App() {
                 <a
                   className="flex items-center justify-between group border-b border-sage-mist/40 pb-4 hover:border-primary transition-colors"
                   href={instagramLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <span className="font-magazine text-2xl uppercase group-hover:text-primary transition-colors">
                     Instagram
@@ -107,6 +109,8 @@ function App() {
                 <a
                   className="flex items-center justify-between group border-b border-sage-mist/40 pb-4 hover:border-primary transition-colors"
                   href={tiktokLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <span className="font-magazine text-2xl uppercase group-hover:text-primary transition-colors">
                     TikTok
@@ -118,6 +122,8 @@ function App() {
                 <a
                   className="flex items-center justify-between group border-b border-sage-mist/40 pb-4 hover:border-primary transition-colors"
                   href={facebookLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   <span className="font-magazine text-2xl uppercase group-hover:text-primary transition-colors">
                     Facebook
